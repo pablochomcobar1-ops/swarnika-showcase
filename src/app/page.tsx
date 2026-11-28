@@ -2,24 +2,25 @@ import { Button } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { BOOK_HREF } from "@/components/layout/nav";
+import { GoldRateStrip } from "@/components/ui/GoldRateStrip";
 
 /**
- * Task 1 shell preview. The real hero (3D diamond, Grainient, gold-rate strip) replaces this in Tasks 5–6.
+ * Hero shell. Task 6 adds the 3D diamond, SplitText reveal and ShinyText.
  */
 export default function Home() {
   return (
-    <section className="relative isolate flex min-h-svh items-center overflow-hidden pt-20">
-      {/* temporary static stand-in for the Grainient (Task 5) */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(55%_60%_at_74%_46%,rgb(201_160_78/0.28),transparent_62%),radial-gradient(70%_80%_at_8%_92%,rgb(110_28_31/0.75),transparent_70%),radial-gradient(50%_50%_at_30%_10%,rgb(58_15_18/0.7),transparent_70%)]"
-      />
-      <div className="container-site">
+    <section className="relative flex min-h-svh items-center overflow-hidden pt-20 pb-24">
+      <div className="container-site relative isolate">
+        {/* soft kohl halo keeps body text at WCAG AA over the moving background on phones */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-x-4 -inset-y-12 -z-10 bg-[linear-gradient(to_bottom,transparent,rgb(14_11_9/0.5)_22%,rgb(14_11_9/0.5)_80%,transparent)] lg:hidden"
+        />
         <SectionLabel className="mb-8">Ahmedabad · Kanak &amp; Vajra</SectionLabel>
         <SectionTitle as="h1" size="hero01" className="max-w-[11ch]">
           Gold you can trust. <em className="block">Diamonds you&apos;ll pass&nbsp;on.</em>
         </SectionTitle>
-        <p className="mt-8 max-w-md text-body01 text-foreground-subtle">
+        <p className="mt-8 max-w-md text-body01 text-foreground-secondary">
           Heirloom bridal gold and modern diamonds, with every price opened up: gold value, making, GST
           and hallmark, side by side.
         </p>
@@ -32,6 +33,7 @@ export default function Home() {
           </Button>
         </div>
       </div>
+      <GoldRateStrip className="absolute inset-x-0 bottom-0" />
     </section>
   );
 }

@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Manrope, Tiro_Devanagari_Hindi } from "next/font/go
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { Grainient } from "@/components/background/Grainient";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SmoothScroll />
+        <Grainient />
         <Header />
         <main id="main" className="flex-1">
           {children}
