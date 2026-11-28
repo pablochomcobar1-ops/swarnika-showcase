@@ -96,3 +96,58 @@ html.lenis, html.lenis body { height: auto; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ---- Opening intro (first visit). Hidden unless the head script set data-intro. ---- */
+.intro { display: none; }
+html[data-intro] { overflow: hidden; }
+html[data-intro] .intro {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center;
+  background: var(--color-background);
+  cursor: pointer;
+}
+html[data-intro="play"] .intro::after {
+  /* the curtain's glowing gold edge */
+  content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 1px;
+  background: var(--color-brand); box-shadow: 0 0 14px var(--color-brand);
+  opacity: 0; transition: opacity 0.3s;
+}
+.intro[data-phase="lift"]::after { opacity: 1; }
+html[data-intro="play"] .intro[data-phase="lift"] { animation: intro-lift 0.8s var(--ease-weight) forwards; }
+html[data-intro="fade"] .intro[data-phase="lift"] { animation: intro-fade 0.3s ease forwards; }
+@keyframes intro-lift { to { transform: translateY(-100%); } }
+@keyframes intro-fade { to { opacity: 0; } }
+
+.intro__inner { text-align: center; }
+.intro__mark { width: clamp(84px, 9vw, 120px); height: auto; margin: 0 auto; overflow: visible; }
+.intro__mark path {
+  fill: transparent; stroke: var(--color-brand); stroke-width: 1.6;
+  stroke-dasharray: var(--len, 1600); stroke-dashoffset: var(--len, 1600);
+}
+.intro[data-phase="play"] .intro__mark path,
+.intro[data-phase="lift"] .intro__mark path {
+  animation: intro-draw 1s var(--ease-silk) forwards, intro-fill 0.4s ease 0.85s forwards;
+}
+@keyframes intro-draw { to { stroke-dashoffset: 0; } }
+@keyframes intro-fill { to { fill: var(--color-brand); } }
+
+.intro__word { margin-top: 22px; font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: 0.42em; padding-left: 0.42em; color: var(--color-foreground); }
+.intro__word span { display: inline-block; opacity: 0; transform: translateY(60%); }
+.intro[data-phase="play"] .intro__word span,
+.intro[data-phase="lift"] .intro__word span { animation: intro-rise 0.6s var(--ease-silk) forwards; }
+@keyframes intro-rise { to { opacity: 1; transform: none; } }
+
+.intro__deva { margin-top: 8px; font-family: var(--font-deva); font-size: 18px; color: var(--color-foreground-subtle); opacity: 0; }
+.intro[data-phase="play"] .intro__deva,
+.intro[data-phase="lift"] .intro__deva { animation: intro-show 0.6s ease 1.15s forwards; }
+@keyframes intro-show { to { opacity: 1; } }
+
+.intro__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--color-brand-accent); transform-origin: left; transform: scaleX(0); transition: transform 0.6s var(--ease-silk); opacity: 0.6; }
+.intro__skip { position: absolute; right: var(--spacing-gutter); bottom: 22px; font-size: var(--text-caption02); letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-foreground-subtle); }
+.intro__skip:hover { color: var(--color-foreground); }
+
+/* reduced motion: no drawing, no rising, just the finished logo and a quick fade */
+html[data-intro="fade"] .intro__mark path { stroke-dashoffset: 0; fill: var(--color-brand); animation: none !important; }
+html[data-intro="fade"] .intro__word span, html[data-intro="fade"] .intro__deva { opacity: 1; transform: none; animation: none !important; }
+/* the film grain's blend mode mis-composites over a moving layer; hide it until the curtain is gone */
+html[data-intro] .grain { display: none; }

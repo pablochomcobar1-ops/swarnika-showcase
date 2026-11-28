@@ -4,6 +4,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { Grainient } from "@/components/background/Grainient";
+import { Intro } from "@/components/layout/Intro";
+import { INTRO_HEAD_SCRIPT } from "@/components/layout/intro-flag";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -47,7 +49,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${manrope.variable} ${tiro.variable}`}>
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${manrope.variable} ${tiro.variable}`}
+      // the head script may add data-intro before React hydrates
+      suppressHydrationWarning
+    >
+      <head>
+        {/* decides before first paint whether the opening intro plays (first visit only) */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_HEAD_SCRIPT }} />
+      </head>
       <body className="min-h-dvh flex flex-col">
         <a
           href="#main"
@@ -55,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <Intro />
         <SmoothScroll />
         <Grainient />
         <Header />

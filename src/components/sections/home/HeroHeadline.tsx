@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import ShinyText from "@/components/reactbits/ShinyText";
+import { INTRO_DONE_EVENT, introIsPlaying } from "@/components/layout/intro-flag";
 
 gsap.registerPlugin(SplitText, useGSAP);
 
@@ -20,10 +21,22 @@ export function HeroHeadline() {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const split = SplitText.create("[data-split]", { type: "lines", mask: "lines", linesClass: "gilt-line" });
+        // paragraph + buttons live beside the headline in <Hero>, so find them from the section
+        const fades = root.current?.closest("section")?.querySelectorAll("[data-fade]") ?? [];
         const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
         tl.from(split.lines, { yPercent: 110, duration: 1.2, stagger: 0.09 })
           .from("[data-follow]", { yPercent: 40, autoAlpha: 0, duration: 1.2 }, "-=0.85")
-          .from("[data-fade]", { y: 16, autoAlpha: 0, duration: 0.9, stagger: 0.08 }, "-=0.9");
+          .from(fades, { y: 16, autoAlpha: 0, duration: 0.9, stagger: 0.08 }, "-=0.9");
+        // on a first visit, hold the reveal until the intro curtain has lifted
+        if (introIsPlaying()) {
+          tl.pause();
+          const go = () => tl.play();
+          window.addEventListener(INTRO_DONE_EVENT, go, { once: true });
+          return () => {
+            window.removeEventListener(INTRO_DONE_EVENT, go);
+            split.revert();
+          };
+        }
         return () => split.revert();
       });
     },

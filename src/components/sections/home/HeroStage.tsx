@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { INTRO_DONE_EVENT, introIsPlaying } from "@/components/layout/intro-flag";
 
 // three.js (~250 KB) loads only in the browser, after the page has painted
 const DiamondScene = dynamic(() => import("@/components/three/DiamondScene"), { ssr: false });
@@ -27,10 +28,18 @@ export function HeroStage() {
 
   useEffect(() => {
     if (!canUseLive3D()) return;
-    const start = () => setMount(true);
+    let id = 0;
     const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 600));
-    const id = ric(start, { timeout: 2500 } as IdleRequestOptions);
-    return () => (window.cancelIdleCallback ?? window.clearTimeout)(id as number);
+    const schedule = () => {
+      id = ric(() => setMount(true), { timeout: 2500 } as IdleRequestOptions) as number;
+    };
+    // never compile 3D shaders while the opening intro is animating (keeps the gold drawing smooth)
+    if (introIsPlaying()) window.addEventListener(INTRO_DONE_EVENT, schedule, { once: true });
+    else schedule();
+    return () => {
+      window.removeEventListener(INTRO_DONE_EVENT, schedule);
+      (window.cancelIdleCallback ?? window.clearTimeout)(id);
+    };
   }, []);
 
   return (
