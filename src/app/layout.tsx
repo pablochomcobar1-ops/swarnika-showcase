@@ -1,0 +1,67 @@
+import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond, Manrope, Tiro_Devanagari_Hindi } from "next/font/google";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import "./globals.css";
+
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const tiro = Tiro_Devanagari_Hindi({
+  variable: "--font-tiro",
+  subsets: ["devanagari", "latin"],
+  weight: "400",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://swarnika-showcase.vercel.app"),
+  title: {
+    default: "Swarnika · Gold you can trust. Diamonds you'll pass on.",
+    template: "%s · Swarnika",
+  },
+  description:
+    "Swarnika is an Ahmedabad jewellery house for heirloom bridal gold (Kanak) and modern diamonds (Vajra), with every price opened up. A design demo by BSX Agency.",
+  applicationName: "Swarnika",
+  authors: [{ name: "BSX Agency" }],
+  creator: "BSX Agency",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0E0B09",
+  colorScheme: "dark",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className={`${cormorant.variable} ${manrope.variable} ${tiro.variable}`}>
+      <body className="min-h-dvh flex flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-pill focus:bg-brand focus:px-5 focus:py-3 focus:text-background"
+        >
+          Skip to content
+        </a>
+        <SmoothScroll />
+        <Header />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <Footer />
+        <div className="grain" aria-hidden="true" />
+      </body>
+    </html>
+  );
+}
