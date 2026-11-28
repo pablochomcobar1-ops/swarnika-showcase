@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { LogoMark } from "@/components/brand/Logo";
 import { NAV_LINKS } from "./nav";
+import { site } from "@/content/site.config";
 
 export function Footer() {
   const year = 2026;
+  const { contact, brand } = site;
   return (
     <footer className="relative border-t border-border-subtle bg-background">
       <div className="container-site grid gap-12 py-section md:grid-cols-[1.4fr_1fr_1fr]">
@@ -36,16 +38,18 @@ export function Footer() {
         <address className="not-italic">
           <h2 className="text-caption02 uppercase text-brand">Showroom</h2>
           <ul className="mt-5 space-y-3 text-body02 text-foreground-secondary">
-            <li>CG Road, Ahmedabad, Gujarat</li>
-            <li>Mon–Sun · 11:00–20:30</li>
+            <li>{contact.location}</li>
             <li>
-              <a href="tel:+919876543210" className="transition-colors hover:text-foreground">
-                +91 98765 43210
+              {contact.hours.days} · {contact.hours.open}–{contact.hours.close}
+            </li>
+            <li>
+              <a href={`tel:${contact.phoneTel}`} className="transition-colors hover:text-foreground">
+                {contact.phoneDisplay}
               </a>
             </li>
             <li>
-              <a href="mailto:hello@swarnika.example" className="transition-colors hover:text-foreground">
-                hello@swarnika.example
+              <a href={`mailto:${contact.email}`} className="transition-colors hover:text-foreground">
+                {contact.email}
               </a>
             </li>
           </ul>
@@ -53,7 +57,9 @@ export function Footer() {
       </div>
 
       <div className="container-site flex flex-col gap-3 border-t border-border-subtle py-6 text-caption01 text-foreground-subtle md:flex-row md:items-center md:justify-between">
-        <p>© {year} Swarnika. Swarnika is a fictional brand created as a design demo.</p>
+        <p>
+          © {year} {brand.name}. {brand.demoNotice}
+        </p>
         <p>
           Designed &amp; built by <span className="text-foreground-secondary">BSX Agency</span>
         </p>
