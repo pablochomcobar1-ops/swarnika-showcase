@@ -57,6 +57,33 @@ export const goldRatesSchema = z.object({
 });
 export type GoldRates = z.infer<typeof goldRatesSchema>;
 
+/* ---------- Services, reviews, story ---------- */
+export const serviceSchema = z.object({
+  slug,
+  title: z.string(),
+  titleHi: z.string().optional(),
+  summary: z.string().min(10),
+  points: z.array(z.string()).min(2).max(4),
+  cta: z.object({ label: z.string(), href: z.string().startsWith("/") }),
+});
+export type Service = z.infer<typeof serviceSchema>;
+
+export const reviewSchema = z.object({
+  quote: z.string().min(20),
+  name: z.string(),
+  context: z.string(),
+  sample: z.literal(true), // every review on this demo is labelled "Sample review"
+});
+export type Review = z.infer<typeof reviewSchema>;
+
+export const storySchema = z.object({
+  intro: z.string(),
+  chapters: z.array(z.object({ year: z.string(), title: z.string(), body: z.string() })).min(2),
+  karigars: z.array(z.object({ name: z.string(), craft: z.string(), years: z.number().int().positive(), image: imageSchema })).min(1),
+});
+
+export const faqSchema = z.object({ q: z.string(), a: z.string() });
+
 /* ---------- Whole site ---------- */
 export const siteConfigSchema = z.object({
   brand: z.object({
@@ -79,6 +106,10 @@ export const siteConfigSchema = z.object({
     .array(productSchema)
     .min(1)
     .refine((ps) => new Set(ps.map((p) => p.slug)).size === ps.length, { message: "product slugs must be unique" }),
+  services: z.array(serviceSchema).min(1),
+  reviews: z.array(reviewSchema).min(1),
+  story: storySchema,
+  faq: z.array(faqSchema),
 });
 
 export type SiteConfig = z.infer<typeof siteConfigSchema>;
