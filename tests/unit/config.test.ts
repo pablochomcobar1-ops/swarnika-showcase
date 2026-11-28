@@ -61,3 +61,24 @@ describe("full content (Task 4)", () => {
     expect(site.reviews.every((r) => r.sample)).toBe(true);
   });
 });
+
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
+describe("photos", () => {
+  // Waiting on the owner's Gemini render. Remove from this list once the file is added.
+  const PENDING = new Set<string>([]);
+
+  it("every image the content mentions exists in /public", () => {
+    const srcs = [
+      ...site.products.flatMap((p) => p.images.map((i) => i.src)),
+      ...site.story.karigars.map((k) => k.image.src),
+    ];
+    const missing = srcs.filter((s) => !PENDING.has(s) && !existsSync(join(process.cwd(), "public", s)));
+    expect(missing).toEqual([]);
+  });
+
+  it("pending list only holds files that are really still missing", () => {
+    for (const s of PENDING) expect(existsSync(join(process.cwd(), "public", s)), `${s} has arrived: remove it from PENDING`).toBe(false);
+  });
+});
