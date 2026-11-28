@@ -6,6 +6,11 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
+    // vendored React Bits components are kept byte-for-byte as published
+    files: ["src/components/reactbits/**"],
+    rules: { "react-hooks/refs": "off" },
+  },
+  {
     rules: {
       "@typescript-eslint/no-unused-vars": ["warn", { varsIgnorePattern: "^_", argsIgnorePattern: "^_", ignoreRestSiblings: true }],
     },
