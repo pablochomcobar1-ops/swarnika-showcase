@@ -25,18 +25,19 @@ type ButtonAsButton = CommonProps & { href?: undefined } & Omit<ComponentPropsWi
 export function Button(props: ButtonAsLink | ButtonAsButton) {
   const { variant = "gold", size = "md", className = "", children } = props;
   const cls = [base, variants[variant], variant === "link" ? "text-caption01" : sizes[size], className].join(" ");
+  const magnetic = variant === "link" ? undefined : true;
 
   if (props.href !== undefined) {
     const { href, variant: _v, size: _s, className: _c, children: _ch, ...rest } = props;
     return (
-      <Link href={href} className={cls} {...rest}>
+      <Link href={href} className={cls} data-magnetic={magnetic} {...rest}>
         {children}
       </Link>
     );
   }
   const { variant: _v, size: _s, className: _c, children: _ch, href: _h, type = "button", ...rest } = props;
   return (
-    <button type={type} className={cls} {...rest}>
+    <button type={type} className={cls} data-magnetic={magnetic} {...rest}>
       {children}
     </button>
   );

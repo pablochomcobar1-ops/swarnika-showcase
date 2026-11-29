@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { Grainient } from "@/components/background/Grainient";
 import { Intro } from "@/components/layout/Intro";
+import { Cursor } from "@/components/layout/Cursor";
 import { INTRO_HEAD_SCRIPT } from "@/components/layout/intro-flag";
 import "./globals.css";
 
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <Cursor />
         <div className="grain" aria-hidden="true" />
       </body>
     </html>

@@ -151,3 +151,36 @@ html[data-intro="fade"] .intro__mark path { stroke-dashoffset: 0; fill: var(--co
 html[data-intro="fade"] .intro__word span, html[data-intro="fade"] .intro__deva { opacity: 1; transform: none; animation: none !important; }
 /* the film grain's blend mode mis-composites over a moving layer; hide it until the curtain is gone */
 html[data-intro] .grain { display: none; }
+
+/* ---- Curtain page transition (native View Transitions; browsers without support just swap pages) ---- */
+/* header, footer and background stay put: only the page content moves */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-old(.curtain) { animation: curtain-out 700ms var(--ease-weight) both; }
+::view-transition-new(.curtain) { animation: curtain-in 700ms var(--ease-weight) both; }
+@keyframes curtain-out { to { transform: translateY(-4%); opacity: 0.3; filter: brightness(0.55); } }
+@keyframes curtain-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ---- Custom cursor (desktop, fine pointer only; added by <Cursor/>) ---- */
+html.has-cursor, html.has-cursor * { cursor: none; }
+html.has-cursor :is(input, textarea, select, [contenteditable="true"]) { cursor: auto; }
+.cursor-dot, .cursor-ring { position: fixed; left: 0; top: 0; z-index: 110; pointer-events: none; will-change: transform; }
+.cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--color-brand-accent); }
+.cursor-ring__circle {
+  position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid rgb(233 205 142 / 0.6); display: grid; place-items: center;
+  transition: transform 0.35s var(--ease-silk), background-color 0.35s, border-color 0.35s;
+}
+.cursor-ring__label { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-background); transform: scale(0.56); }
+html[data-cursor-hover="true"] .cursor-ring__circle { transform: scale(1.7); background: rgb(201 160 78 / 0.14); border-color: var(--color-brand); }
+html[data-cursor-hover="true"] .cursor-ring__circle:has(.cursor-ring__label) { transform: scale(2.2); background: var(--color-brand-accent); }
+html[data-cursor-down="true"] .cursor-ring__circle { transform: scale(0.8); }
+html[data-cursor-visible="false"] :is(.cursor-dot, .cursor-ring) { opacity: 0; }
+html[data-intro] :is(.cursor-dot, .cursor-ring) { opacity: 0; }
+[data-magnetic] { transition: translate 0.4s var(--ease-silk); }
+
+/* ---- Logo sheen ---- */
+.logo-sheen__band { animation: logo-sheen 6s var(--ease-glint) 1.5s infinite; }
+@keyframes logo-sheen { 0% { translate: 0 0; } 30%, 100% { translate: 420px 0; } }

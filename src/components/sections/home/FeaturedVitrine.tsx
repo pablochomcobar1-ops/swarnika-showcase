@@ -86,7 +86,7 @@ export function FeaturedVitrine({ items }: { items: VitrineItem[] }) {
           >
             {items.map((p, i) => (
               <li key={p.slug} className="w-[72vw] max-w-[340px] shrink-0 snap-start lg:w-[340px]">
-                <Link href={`/products/${p.slug}`} className="group block">
+                <Link href={`/products/${p.slug}`} className="group block" data-cursor="View">
                   <div className="relative aspect-[340/440] overflow-hidden rounded-t-[999px] rounded-b-card bg-background-secondary shadow-[inset_0_0_0_1px_rgb(201_160_78/0.2)]">
                     <Image
                       src={p.image.src}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LogoMark } from "@/components/brand/Logo";
+import { LogoSheen } from "@/components/brand/LogoSheen";
 import { NAV_LINKS } from "./nav";
 import { site } from "@/content/site.config";
 
@@ -10,7 +10,7 @@ export function Footer() {
     <footer className="relative border-t border-border-subtle bg-background">
       <div className="container-site grid gap-12 py-section md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <LogoMark size={56} />
+          <LogoSheen size={56} />
           <p className="mt-6 max-w-sm font-display text-heading02 font-light leading-snug">
             Gold you can trust.{" "}
             <em className="text-brand-accent">Diamonds you&apos;ll pass on.</em>

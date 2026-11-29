@@ -8,6 +8,7 @@ import { Reviews } from "@/components/sections/home/Reviews";
 import { BookCta } from "@/components/sections/home/BookCta";
 import { site } from "@/content/site.config";
 import { priceBreakdown } from "@/lib/pricing";
+import { PageTransition } from "@/components/layout/PageTransition";
 
 const TEASER_SERVICES = ["bridal-consultation", "old-gold-exchange", "video-call-shopping"];
 
@@ -19,7 +20,7 @@ export default function Home() {
   });
 
   return (
-    <>
+    <PageTransition>
       <Hero />
       <CollectionsSplit />
       <FeaturedVitrine items={vitrine} />
@@ -28,6 +29,6 @@ export default function Home() {
       <ServicesTeaser services={site.services.filter((s) => TEASER_SERVICES.includes(s.slug))} />
       <Reviews reviews={site.reviews} />
       <BookCta />
-    </>
+    </PageTransition>
   );
 }

@@ -36,6 +36,7 @@ export function CollectionsSplit() {
           <Link
             key={c.key}
             href={`/products?collection=${c.key}`}
+            data-cursor="Explore"
             className="group relative isolate flex min-h-[460px] flex-col justify-end overflow-hidden rounded-card border border-border-subtle p-7 md:min-h-[600px] md:p-10"
           >
             <Image
