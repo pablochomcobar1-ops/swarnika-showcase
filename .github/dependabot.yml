@@ -1,0 +1,15 @@
+# GitHub checks the libraries every week and opens a pull request when a safer version is out.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # three is pinned on purpose: 0.187 removed a shader chunk the diamond's refraction material needs
+      - dependency-name: three
+        update-types: [version-update:semver-minor]
