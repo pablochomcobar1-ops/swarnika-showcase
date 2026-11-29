@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FRAGMENT, VERTEX } from "./grainient-shader";
 import { paramsForScroll } from "./grainient-params";
+import { isScrolling } from "@/components/motion/scroll-activity";
 
 const FPS = 30;
 const RES_SCALE = 0.5; // a soft gradient looks identical at half resolution, at a quarter of the GPU cost
@@ -81,6 +82,8 @@ export function Grainient() {
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
       if (now - last < 1000 / FPS) return;
+      // past the hero the blend is finished, so the slow drift can pause while the page scrolls
+      if (isScrolling() && window.scrollY > window.innerHeight) return;
       last = now;
       draw(now);
     };

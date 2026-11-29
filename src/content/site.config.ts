@@ -2,7 +2,7 @@
  * ALL Swarnika content lives here. To re-skin for a prospect, edit this file only.
  * It is checked against the schema when the site builds, so a typo fails loudly instead of breaking a page.
  */
-import { siteConfigSchema, type SiteConfig } from "@/lib/schema";
+import { siteConfigChecked, type SiteConfig } from "@/lib/schema";
 
 const config: SiteConfig = {
   brand: {
@@ -595,6 +595,19 @@ const config: SiteConfig = {
       story: "A flat-top square signet with one flush-set diamond. Quiet, until the light hits it.",
     },
   ],
+  // Home page vitrine, in order
+  featuredSlugs: [
+    "rani-haar-kundan-polki",
+    "vajra-solitaire-ring",
+    "polki-chandbali",
+    "nakshatra-diamond-bridal-set",
+    "temple-bell-jhumka",
+    "riviere-necklace-ganga",
+    "nakshi-kada-pair",
+    "drop-earrings-jharna",
+  ],
+  // The piece used for "Price, opened up" on the home page
+  priceExampleSlug: "vajra-solitaire-ring",
   services: [
     {
       slug: "bridal-consultation",
@@ -761,4 +774,4 @@ const config: SiteConfig = {
 };
 
 /** Parsed once at import: invalid content stops the build with a clear message. */
-export const site = siteConfigSchema.parse(config);
+export const site = siteConfigChecked.parse(config);

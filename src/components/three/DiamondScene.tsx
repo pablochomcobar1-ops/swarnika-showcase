@@ -5,6 +5,7 @@ import { Environment, Lightformer, MeshRefractionMaterial, Sparkles } from "@rea
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BackSide, type Group, type Mesh } from "three";
 import { brilliantGeometry } from "./brilliant-geometry";
+import { onScrollActivity } from "@/components/motion/scroll-activity";
 
 const GOLD = "#E3B868";
 
@@ -40,7 +41,7 @@ function Diamond() {
       {env && (
         <mesh ref={gem} geometry={geometry} scale={1.05} rotation={[0.16, 0.35, -0.07]}>
           {/* ray-marched refraction: light bounces inside the stone; aberration gives the rainbow "fire" */}
-          <MeshRefractionMaterial envMap={env} bounces={3} ior={2.42} fresnel={1} aberrationStrength={0.02} fastChroma toneMapped={false} />
+          <MeshRefractionMaterial envMap={env} bounces={isPhone() ? 2 : 3} ior={2.42} fresnel={1} aberrationStrength={0.02} fastChroma toneMapped={false} />
         </mesh>
       )}
       <mesh position={[0, 0, -0.5]}>
@@ -70,14 +71,28 @@ function useVisible(ref: React.RefObject<HTMLElement | null>) {
   return visible;
 }
 
+/** Phones: pause the 3D render while the page is actively scrolling (resumes the moment it stops). */
+function usePauseWhileScrolling() {
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (!window.matchMedia("(pointer: coarse)").matches) return;
+    return onScrollActivity(setPaused);
+  }, []);
+  return paused;
+}
+
+const isPhone = () => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
+
 export default function DiamondScene({ onReady, onFail }: { onReady: () => void; onFail: () => void }) {
   const wrap = useRef<HTMLDivElement>(null);
   const visible = useVisible(wrap);
+  const paused = usePauseWhileScrolling();
+  const [phone] = useState(isPhone);
   return (
     <div ref={wrap} className="absolute inset-0">
       <Canvas
-        frameloop={visible ? "always" : "never"}
-        dpr={[1, 1.5]}
+        frameloop={visible && !paused ? "always" : "never"}
+        dpr={phone ? 1 : [1, 1.5]}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         camera={{ position: [0, 0.3, 7.4], fov: 32 }}
         onCreated={({ gl }) => {

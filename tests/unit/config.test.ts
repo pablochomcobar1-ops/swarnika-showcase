@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { siteConfigSchema } from "@/lib/schema";
+import { siteConfigChecked, siteConfigSchema } from "@/lib/schema";
 import { site } from "@/content/site.config";
 
 describe("site config", () => {
@@ -15,6 +15,11 @@ describe("site config", () => {
   it("rejects a product with no images", () => {
     const bad = { ...site, products: [{ ...site.products[0], images: [] }] };
     expect(siteConfigSchema.safeParse(bad).success).toBe(false);
+  });
+
+  it("rejects a featured slug that doesn't exist", () => {
+    const bad = { ...site, featuredSlugs: [...site.featuredSlugs.slice(0, 3), "not-a-piece"] };
+    expect(siteConfigChecked.safeParse(bad).success).toBe(false);
   });
 
   it("rejects a negative gold rate", () => {

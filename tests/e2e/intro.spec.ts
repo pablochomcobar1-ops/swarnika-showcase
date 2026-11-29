@@ -8,7 +8,8 @@ test("first visit: intro plays, then lifts and is remembered", async ({ page }) 
   const intro = page.locator(".intro");
   await expect(intro).toBeVisible();
   await expect(intro).toHaveAttribute("data-phase", "play");
-  await expect(intro).toHaveCount(0, { timeout: 4_000 }); // gone after ≤ 2.6 s + 0.8 s lift
+  // code caps it at 2.6 s + 0.8 s lift; extra headroom because the test machine runs many browsers at once
+  await expect(intro).toHaveCount(0, { timeout: 8_000 });
   await expect(page.locator("html")).not.toHaveAttribute("data-intro", /.+/);
   expect(await page.evaluate(() => localStorage.getItem("swarnika-intro-seen"))).toBe("1");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

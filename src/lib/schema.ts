@@ -106,6 +106,8 @@ export const siteConfigSchema = z.object({
     .array(productSchema)
     .min(1)
     .refine((ps) => new Set(ps.map((p) => p.slug)).size === ps.length, { message: "product slugs must be unique" }),
+  featuredSlugs: z.array(slug).min(3).max(10),
+  priceExampleSlug: slug,
   services: z.array(serviceSchema).min(1),
   reviews: z.array(reviewSchema).min(1),
   story: storySchema,
@@ -113,3 +115,10 @@ export const siteConfigSchema = z.object({
 });
 
 export type SiteConfig = z.infer<typeof siteConfigSchema>;
+
+/** Cross-field checks: featured and example pieces must exist. */
+export const siteConfigChecked = siteConfigSchema.superRefine((c, ctx) => {
+  const slugs = new Set(c.products.map((p) => p.slug));
+  c.featuredSlugs.forEach((s, i) => !slugs.has(s) && ctx.addIssue({ code: "custom", path: ["featuredSlugs", i], message: `unknown piece "${s}"` }));
+  if (!slugs.has(c.priceExampleSlug)) ctx.addIssue({ code: "custom", path: ["priceExampleSlug"], message: `unknown piece "${c.priceExampleSlug}"` });
+});
