@@ -27,6 +27,9 @@ export function brilliantGeometry(R = 1): BufferGeometry {
   }
   const g = new BufferGeometry();
   g.setAttribute("position", new BufferAttribute(new Float32Array(pos), 3));
+  // trivial index (every facet keeps its own vertices, so normals stay flat); lets drei's
+  // refraction material call toNonIndexed() without a console warning
+  g.setIndex(Array.from({ length: pos.length / 3 }, (_, i) => i));
   g.computeVertexNormals();
   return g;
 }

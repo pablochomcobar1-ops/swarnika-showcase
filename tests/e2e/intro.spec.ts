@@ -22,13 +22,14 @@ test("first visit: intro plays, then lifts and is remembered", async ({ page }) 
 
 test("click skips the intro", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator(".intro")).toHaveAttribute("data-phase", "play"); // JS ready
   await page.locator(".intro").click();
   await expect(page.locator(".intro")).toHaveCount(0, { timeout: 1_500 });
 });
 
 test("Escape skips the intro", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".intro")).toBeVisible();
+  await expect(page.locator(".intro")).toHaveAttribute("data-phase", "play"); // JS ready
   await page.keyboard.press("Escape");
   await expect(page.locator(".intro")).toHaveCount(0, { timeout: 1_500 });
 });
