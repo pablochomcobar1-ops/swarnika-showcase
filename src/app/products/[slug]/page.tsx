@@ -14,6 +14,7 @@ import { relatedPieces, toCatalogueItem } from "@/lib/catalogue";
 import { LABELS } from "@/lib/filters";
 import { formatINR, formatWeight } from "@/lib/format";
 import { priceBreakdown } from "@/lib/pricing";
+import { SITE_URL } from "@/lib/site-url";
 import { whatsappLink } from "@/lib/whatsapp";
 
 const PURITY = {
@@ -85,7 +86,7 @@ export default async function PiecePage({ params }: { params: Promise<{ slug: st
       "@type": "Product",
       name: p.name,
       description: p.story,
-      image: new URL(p.images[0].src, "https://swarnika-showcase.vercel.app").href,
+      image: new URL(p.images[0].src, SITE_URL).href,
       sku: p.slug,
       brand: { "@type": "Brand", name: site.brand.name },
       material: `${p.metal} gold`,
@@ -104,13 +105,13 @@ export default async function PiecePage({ params }: { params: Promise<{ slug: st
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://swarnika-showcase.vercel.app/",
+          item: `${SITE_URL}/`,
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Collections",
-          item: "https://swarnika-showcase.vercel.app/products",
+          item: `${SITE_URL}/products`,
         },
         { "@type": "ListItem", position: 3, name: p.name },
       ],

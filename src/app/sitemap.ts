@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site-url";
 import { site } from "@/content/site.config";
 
-export const BASE_URL = "https://swarnika-showcase.vercel.app";
+const BASE_URL = SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const updated = new Date(site.rates.updatedAt);

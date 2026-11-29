@@ -7,6 +7,7 @@ import { Grainient } from "@/components/background/Grainient";
 import { Intro } from "@/components/layout/Intro";
 import { Cursor } from "@/components/layout/Cursor";
 import { INTRO_HEAD_SCRIPT } from "@/components/layout/intro-flag";
+import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -31,7 +32,7 @@ const tiro = Tiro_Devanagari_Hindi({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://swarnika-showcase.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Swarnika · Gold you can trust. Diamonds you'll pass on.",
     template: "%s · Swarnika",

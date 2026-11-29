@@ -1,15 +1,16 @@
 import { expect, test } from "@playwright/test";
+import { SITE_URL } from "../../src/lib/site-url";
 
 test("robots.txt allows crawling and points to the sitemap", async ({ request }) => {
   const txt = await (await request.get("/robots.txt")).text();
   expect(txt).toContain("Allow: /");
-  expect(txt).toContain("Sitemap: https://swarnika-showcase.vercel.app/sitemap.xml");
+  expect(txt).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`);
 });
 
 test("sitemap lists every page and all 24 pieces", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
   for (const path of ["/products", "/services", "/about", "/contact", "/privacy", "/products/vajra-solitaire-ring"]) {
-    expect(xml).toContain(`https://swarnika-showcase.vercel.app${path}</loc>`);
+    expect(xml).toContain(`${SITE_URL}${path}</loc>`);
   }
   expect(xml.match(/\/products\/[a-z0-9-]+<\/loc>/g)).toHaveLength(24);
 });
