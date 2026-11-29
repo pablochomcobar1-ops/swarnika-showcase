@@ -77,6 +77,7 @@ describe("photos", () => {
   it("every image the content mentions exists in /public", () => {
     const srcs = [
       ...site.products.flatMap((p) => p.images.map((i) => i.src)),
+      ...site.services.map((sv) => sv.image.src),
       ...site.story.karigars.map((k) => k.image.src),
     ];
     const missing = srcs.filter((s) => !PENDING.has(s) && !existsSync(join(process.cwd(), "public", s)));
@@ -86,4 +87,5 @@ describe("photos", () => {
   it("pending list only holds files that are really still missing", () => {
     for (const s of PENDING) expect(existsSync(join(process.cwd(), "public", s)), `${s} has arrived: remove it from PENDING`).toBe(false);
   });
+
 });

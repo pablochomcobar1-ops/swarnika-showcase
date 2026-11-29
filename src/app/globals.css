@@ -213,3 +213,22 @@ html[data-intro] :is(.cursor-dot, .cursor-ring) { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(.morph) { animation-duration: 0s; }
 }
+
+/* React Bits ScrollStack, themed for the Services page (the vendored CSS stays untouched) */
+.svc-stack .scroll-stack__inner { padding-inline: 0; }
+.svc-stack .scroll-stack-card {
+  height: auto;
+  min-height: 25rem;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: #16110d;
+  color: var(--color-foreground);
+  box-shadow:
+    0 0 0 1px rgb(201 160 78 / 0.22),
+    0 -18px 50px -24px rgb(0 0 0 / 0.8),
+    0 30px 60px -30px rgb(0 0 0 / 0.7);
+}
+@media (min-width: 768px) {
+  .svc-stack .scroll-stack-card { height: 27rem; }
+}

@@ -616,6 +616,7 @@ const config: SiteConfig = {
       summary: "A private hour in our bridal room to plan every piece, from the engagement ring to the vidaai.",
       points: ["Private room, by appointment", "Bring your outfit swatches", "Family welcome, chai on us"],
       cta: { label: "Book a consultation", href: "/contact?interest=bridal#book" },
+      image: { src: "/images/products/kundan-bridal-set-padmini-1.avif", alt: "Padmini kundan bridal set on a velvet bust" },
     },
     {
       slug: "custom-design",
@@ -624,6 +625,7 @@ const config: SiteConfig = {
       summary: "Sketch it with our designer, see it as a 3D render, then watch our karigars make it.",
       points: ["Sketch and 3D render first", "Approve before we cast", "Ready in 3 to 5 weeks"],
       cta: { label: "Start a design", href: "/contact?interest=custom#book" },
+      image: { src: "/images/about/karigar-meenakari.avif", alt: "A karigar painting meenakari enamel on a custom pendant" },
     },
     {
       slug: "old-gold-exchange",
@@ -632,6 +634,7 @@ const config: SiteConfig = {
       summary: "We test your old gold in front of you on an XRF machine and pay today's rate, with no hidden deductions.",
       points: ["Purity tested in front of you", "Today's rate, written down", "Exchange or bank transfer"],
       cta: { label: "Book an exchange", href: "/contact?interest=exchange#book" },
+      image: { src: "/images/products/nakshi-kada-pair-1.avif", alt: "A pair of hand-engraved nakshi gold kadas" },
     },
     {
       slug: "certified-purity",
@@ -640,6 +643,7 @@ const config: SiteConfig = {
       summary: "Every gold piece carries a BIS hallmark and HUID, and every diamond above 0.30 ct comes with an IGI or GIA certificate.",
       points: ["BIS hallmark + 6-digit HUID", "Check it yourself in the BIS Care app", "IGI / GIA certificates"],
       cta: { label: "See how to verify", href: "/services#certified-purity" },
+      image: { src: "/images/products/solitaire-studs-1.avif", alt: "Certified solitaire diamond studs" },
     },
     {
       slug: "resizing-and-repair",
@@ -648,6 +652,7 @@ const config: SiteConfig = {
       summary: "Rings resized, clasps replaced, stones re-set and pieces polished back to new, often the same day.",
       points: ["Free resizing within a year", "Polish while you wait", "Any jeweller's pieces welcome"],
       cta: { label: "Book a repair", href: "/contact?interest=other#book" },
+      image: { src: "/images/about/karigar-diamond.avif", alt: "A karigar checking a diamond setting under a microscope" },
     },
     {
       slug: "lifetime-exchange",
@@ -656,6 +661,7 @@ const config: SiteConfig = {
       summary: "Every Swarnika piece can be exchanged at full gold value, or bought back, for life. The terms are printed on your invoice.",
       points: ["100% gold value on exchange", "Clear buyback terms on paper", "Applies for life"],
       cta: { label: "Ask about exchange", href: "/contact?interest=exchange#book" },
+      image: { src: "/images/products/filigree-bangle-set-1.avif", alt: "A set of gold filigree bangles" },
     },
     {
       slug: "video-call-shopping",
@@ -664,6 +670,7 @@ const config: SiteConfig = {
       summary: "See any piece live on a WhatsApp video call with a Swarnika stylist, from anywhere in the world.",
       points: ["15 or 30 minute calls", "Pieces tried on for scale", "Reserve without visiting"],
       cta: { label: "Book a video call", href: "/contact?interest=other#book" },
+      image: { src: "/images/about/showroom.avif", alt: "The Swarnika showroom with lit display cases" },
     },
   ],
   reviews: [
@@ -737,18 +744,21 @@ const config: SiteConfig = {
         craft: "Kundan setting",
         years: 31,
         image: { src: "/images/about/karigar-kundan.avif", alt: "A karigar setting kundan stones by hand under a lamp" },
+        focus: "82% 30%",
       },
       {
         name: "Farida Sheikh",
         craft: "Meenakari enamel",
         years: 22,
         image: { src: "/images/about/karigar-meenakari.avif", alt: "A karigar painting meenakari enamel with a fine brush" },
+        focus: "62% 30%",
       },
       {
         name: "Vikram Patel",
         craft: "Diamond setting",
         years: 18,
         image: { src: "/images/about/karigar-diamond.avif", alt: "A karigar setting a diamond under a microscope" },
+        focus: "42% 30%",
       },
     ],
   },

@@ -65,6 +65,7 @@ export const serviceSchema = z.object({
   summary: z.string().min(10),
   points: z.array(z.string()).min(2).max(4),
   cta: z.object({ label: z.string(), href: z.string().startsWith("/") }),
+  image: imageSchema,
 });
 export type Service = z.infer<typeof serviceSchema>;
 
@@ -79,7 +80,9 @@ export type Review = z.infer<typeof reviewSchema>;
 export const storySchema = z.object({
   intro: z.string(),
   chapters: z.array(z.object({ year: z.string(), title: z.string(), body: z.string() })).min(2),
-  karigars: z.array(z.object({ name: z.string(), craft: z.string(), years: z.number().int().positive(), image: imageSchema })).min(1),
+  karigars: z
+    .array(z.object({ name: z.string(), craft: z.string(), years: z.number().int().positive(), image: imageSchema, focus: z.string().optional() }))
+    .min(1),
 });
 
 export const faqSchema = z.object({ q: z.string(), a: z.string() });
