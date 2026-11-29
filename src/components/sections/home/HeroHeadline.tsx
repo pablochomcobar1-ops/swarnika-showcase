@@ -20,7 +20,7 @@ export function HeroHeadline() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const split = SplitText.create("[data-split]", { type: "lines", mask: "lines", linesClass: "gilt-line" });
+        const split = SplitText.create("[data-split]", { type: "lines", mask: "lines", linesClass: "gilt-line", aria: "none" });
         // paragraph + buttons live beside the headline in <Hero>, so find them from the section
         const fades = root.current?.closest("section")?.querySelectorAll("[data-fade]") ?? [];
         const tl = gsap.timeline({ defaults: { ease: "expo.out" } });

@@ -14,7 +14,7 @@ export function SplitHeading({ children, className = "" }: { children: ReactNode
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const split = SplitText.create(root.current!.querySelectorAll("[data-split]"), { type: "lines", mask: "lines" });
+        const split = SplitText.create(root.current!.querySelectorAll("[data-split]"), { type: "lines", mask: "lines", aria: "none" });
         const tl = gsap.timeline().from(split.lines, { yPercent: 110, duration: 1.2, stagger: 0.09 });
         if (introIsPlaying()) {
           tl.pause();

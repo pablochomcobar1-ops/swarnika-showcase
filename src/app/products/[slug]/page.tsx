@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${p.name} · ${p.metal} gold`,
     description: `${p.story} Sample price ${formatINR(total)}, every charge shown.`,
     alternates: { canonical: `/products/${p.slug}` },
-    openGraph: { images: [{ url: p.images[0].src, alt: p.images[0].alt }] },
+    openGraph: { type: "website", siteName: "Swarnika", locale: "en_IN", images: [{ url: p.images[0].src, alt: p.images[0].alt }] },
   };
 }
 

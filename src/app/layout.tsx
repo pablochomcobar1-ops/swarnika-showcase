@@ -41,6 +41,8 @@ export const metadata: Metadata = {
   applicationName: "Swarnika",
   authors: [{ name: "BSX Agency" }],
   creator: "BSX Agency",
+  openGraph: { type: "website", siteName: "Swarnika", locale: "en_IN" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

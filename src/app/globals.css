@@ -239,3 +239,10 @@ html[data-intro] :is(.cursor-dot, .cursor-ring) { opacity: 0; }
 @media (max-width: 380px) {
   .rdp-root.swk-cal { --rdp-day-height: 2.4rem; --rdp-day-width: 2.4rem; --rdp-day_button-height: 2.25rem; --rdp-day_button-width: 2.25rem; }
 }
+
+/* long-form text (Privacy) */
+.prose-swk ul { display: grid; gap: 0.6rem; }
+.prose-swk li { position: relative; padding-left: 1.4rem; }
+.prose-swk li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 6px; height: 6px; background: var(--color-brand); transform: rotate(45deg); }
+.prose-swk code { font-size: 0.875em; padding: 0.1em 0.4em; border-radius: 3px; background: rgb(243 235 221 / 0.07); color: var(--color-foreground); }
+.prose-swk em { color: var(--color-foreground); }
