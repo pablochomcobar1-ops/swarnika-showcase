@@ -22,7 +22,9 @@ const csp = [
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
-  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+  // no upgrade-insecure-requests: Safari applies it even on http://localhost, which broke every script when testing
+  // a production build locally (found in Stage 6 QA). HSTS already forces HTTPS on the live site, and every
+  // resource here is a same-site relative URL, so it added nothing.
 ].join("; ");
 
 export const securityHeaders = [

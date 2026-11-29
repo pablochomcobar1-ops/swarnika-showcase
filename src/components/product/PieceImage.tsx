@@ -31,7 +31,7 @@ export function PieceImage({ src, alt }: { src: string; alt: string }) {
         className="absolute inset-0 transition-transform duration-500 ease-[var(--ease-silk)] motion-reduce:transition-none"
         style={{ transform: zoom ? "scale(2)" : "scale(1)" }}
       >
-        <Image src={src} alt={alt} fill priority sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" />
+        <Image src={src} alt={alt} fill preload sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" />
       </div>
     </div>
   );

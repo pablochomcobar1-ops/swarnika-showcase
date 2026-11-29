@@ -34,8 +34,12 @@ export default function NotFound() {
             </Button>
           </div>
         </div>
-        <p aria-hidden="true" className="relative hidden select-none font-display text-[16rem] font-light leading-none text-brand/15 lg:block">
-          4<LogoMark size={190} className="mx-2 inline-block align-[-0.05em] text-brand/40" />4
+        {/* decorative "4 S 4": the 4s are CSS-generated so they aren't page text (they're intentionally faint) */}
+        <p
+          aria-hidden="true"
+          className="relative hidden select-none font-display text-[16rem] font-light leading-none text-brand/15 before:content-['4'] after:content-['4'] lg:block"
+        >
+          <LogoMark size={190} className="mx-2 inline-block align-[-0.05em] text-brand/40" />
         </p>
       </div>
 

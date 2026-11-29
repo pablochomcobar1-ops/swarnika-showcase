@@ -246,3 +246,16 @@ html[data-intro] :is(.cursor-dot, .cursor-ring) { opacity: 0; }
 .prose-swk li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 6px; height: 6px; background: var(--color-brand); transform: rotate(45deg); }
 .prose-swk code { font-size: 0.875em; padding: 0.1em 0.4em; border-radius: 3px; background: rgb(243 235 221 / 0.07); color: var(--color-foreground); }
 .prose-swk em { color: var(--color-foreground); }
+
+/* Featured vitrine (desktop): cases fade out over their left 80px as they slide under the heading. A mask, not a
+   painted gradient, so the moving smoke shows through. no-clip + an oversized mask lets cases still bleed off the
+   right edge of the screen. */
+@media (min-width: 1024px) {
+  .vitrine-mask {
+    mask-image: linear-gradient(90deg, transparent 0, #000 80px);
+    mask-size: 200vw 300%;
+    mask-position: left center;
+    mask-repeat: no-repeat;
+    mask-clip: no-clip;
+  }
+}

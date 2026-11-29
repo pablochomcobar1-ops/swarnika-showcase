@@ -51,7 +51,7 @@ export function HeroStage() {
         src="/renders/hero-diamond.avif"
         alt="A brilliant-cut diamond floating inside two gold halo rings"
         fill
-        priority
+        preload
         sizes="(min-width: 1024px) 620px, 78vw"
         className="object-cover transition-opacity duration-1000 ease-[var(--ease-silk)] data-[hide=true]:opacity-0"
         data-hide={live}

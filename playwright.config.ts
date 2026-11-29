@@ -11,5 +11,8 @@ export default defineConfig({
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "phone", use: { ...devices["Pixel 7"] } },
+    // cross-browser (Stage 6): run with --project=firefox / --project=iphone
+    { name: "firefox", use: { ...devices["Desktop Firefox"] } },
+    { name: "iphone", use: { ...devices["iPhone 15"] } },
   ],
 });

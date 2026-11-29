@@ -15,7 +15,7 @@ So most of the usual attack surface (SQL injection, CSRF, session theft, broken 
 | Area | Result | How |
 |---|---|---|
 | A01 Access control | N/A | Nothing private to protect. |
-| A02 Crypto / HTTPS | Pass | HSTS for 2 years incl. subdomains; `upgrade-insecure-requests`. Hosting (Vercel) serves HTTPS only. |
+| A02 Crypto / HTTPS | Pass | HSTS for 2 years incl. subdomains. Hosting (Vercel) serves HTTPS only. (`upgrade-insecure-requests` was removed in Stage 6: Safari applies it to http://localhost and blocked all scripts in local production testing; every resource is same-site, so it added nothing.) |
 | A03 Injection / XSS | Pass | React escapes all text. The only raw HTML is (1) the 1-line intro script, a fixed string, and (2) JSON-LD built from our own config with `<` escaped. Address-bar values (`?piece`, `?interest`, filters) are checked against fixed lists and unknown values are dropped; tested with script payloads. |
 | A04 Insecure design | Pass | Forms validated with zod (length limits, phone format, date window, consent). The success screen says plainly that nothing was sent. |
 | A05 Misconfiguration | Pass | Security headers on every response (below); `X-Powered-By` removed; error pages show no stack traces. |
@@ -30,7 +30,7 @@ So most of the usual attack surface (SQL injection, CSRF, session theft, broken 
 
 | Header | Value / purpose |
 |---|---|
-| Content-Security-Policy | `default-src 'self'`; scripts, styles, images, fonts, connections, media, workers only from this site; `object-src 'none'`, `frame-src 'none'`, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`, `upgrade-insecure-requests` |
+| Content-Security-Policy | `default-src 'self'`; scripts, styles, images, fonts, connections, media, workers only from this site; `object-src 'none'`, `frame-src 'none'`, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'` |
 | Strict-Transport-Security | `max-age=63072000; includeSubDomains` |
 | X-Frame-Options | `DENY` (no one can put the site in a frame to trick clicks) |
 | X-Content-Type-Options | `nosniff` |

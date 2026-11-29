@@ -65,7 +65,7 @@ export function CraftStory() {
                 aria-current={i === step ? "step" : undefined}
                 className={[
                   "border-t border-border-subtle py-4 transition-opacity duration-500 lg:py-5",
-                  i === step ? "opacity-100" : "opacity-35 max-lg:hidden",
+                  i === step ? "opacity-100" : "opacity-75 max-lg:hidden", // 75%: dimmed but still 4.9:1 contrast (WCAG AA)
                 ].join(" ")}
               >
                 <span className="font-display text-heading03 italic text-brand">0{i + 1}</span>

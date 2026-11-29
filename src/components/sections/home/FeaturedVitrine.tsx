@@ -75,14 +75,12 @@ export function FeaturedVitrine({ items }: { items: VitrineItem[] }) {
         </header>
 
         {/* desktop: clip only the left edge so cases vanish at the heading, and bleed off the right */}
-        <div className="relative lg:min-w-0 lg:flex-1 lg:[clip-path:inset(-20%_-100vw_-20%_0)]">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-20 bg-gradient-to-r from-background to-transparent lg:block"
-          />
+        {/* the left 80px is a soft mask (not a painted block), so cases fade out over the moving smoke;
+            the track starts 80px in, so the first case is fully visible at rest */}
+        <div className="relative lg:min-w-0 lg:flex-1 lg:[clip-path:inset(-20%_-100vw_-20%_0)] vitrine-mask">
           <ul
             ref={track}
-            className="-mx-[var(--spacing-gutter)] flex snap-x snap-mandatory gap-5 overflow-x-auto px-[var(--spacing-gutter)] pb-4 [scrollbar-width:none] lg:mx-0 lg:snap-none lg:gap-9 lg:overflow-visible lg:px-0 lg:pb-0"
+            className="-mx-[var(--spacing-gutter)] flex snap-x snap-mandatory gap-5 overflow-x-auto px-[var(--spacing-gutter)] pb-4 [scrollbar-width:none] lg:mx-0 lg:snap-none lg:gap-9 lg:overflow-visible lg:pl-20 lg:pr-0 lg:pb-0"
           >
             {items.map((p, i) => (
               <li key={p.slug} className="w-[72vw] max-w-[340px] shrink-0 snap-start lg:w-[340px]">

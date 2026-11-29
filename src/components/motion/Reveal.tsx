@@ -1,13 +1,19 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef, type HTMLAttributes, type ReactNode } from "react";
 import { gsap, useGSAP } from "./gsap";
 
 /**
  * Fades + lifts direct children (or [data-reveal] descendants) into view once.
  * Reduced motion: content is simply visible.
  */
-export function Reveal({ children, className = "", stagger = 0.08, y = 28 }: { children: ReactNode; className?: string; stagger?: number; y?: number }) {
+export function Reveal({
+  children,
+  className = "",
+  stagger = 0.08,
+  y = 28,
+  ...rest
+}: { children: ReactNode; className?: string; stagger?: number; y?: number } & Omit<HTMLAttributes<HTMLDivElement>, "children" | "className">) {
   const ref = useRef<HTMLDivElement>(null);
   useGSAP(
     () => {
@@ -21,7 +27,7 @@ export function Reveal({ children, className = "", stagger = 0.08, y = 28 }: { c
     { scope: ref },
   );
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={className} {...rest}>
       {children}
     </div>
   );

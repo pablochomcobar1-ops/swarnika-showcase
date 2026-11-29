@@ -10,7 +10,12 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
         <h2 id="reviews-title" className="mt-5 max-w-2xl font-display text-heading01 font-light">
           Trust, <em className="font-normal text-brand-accent">written down.</em>
         </h2>
-        <Reveal className="-mx-[var(--spacing-gutter)] mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[var(--spacing-gutter)] pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
+        {/* swipes sideways on phones, so it is a focusable, named region (arrow keys scroll it) */}
+        <Reveal
+          tabIndex={0}
+          role="region"
+          aria-label="Customer reviews"
+          className="-mx-[var(--spacing-gutter)] mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[var(--spacing-gutter)] pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
           {reviews.map((r) => (
             <figure key={r.name} className="flex w-[82vw] max-w-[380px] shrink-0 snap-start flex-col rounded-card border border-border-subtle bg-background-secondary/50 p-7 md:w-auto md:max-w-none">
               <span aria-hidden="true" className="font-display text-[4rem] leading-none text-brand">

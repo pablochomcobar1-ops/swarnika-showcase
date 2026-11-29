@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { skipWithoutWebGL } from "./webgl";
 
 test("hero: poster is the first paint and live 3D takes over without errors", async ({ page }) => {
   const errors: string[] = [];
@@ -6,6 +7,7 @@ test("hero: poster is the first paint and live 3D takes over without errors", as
   page.on("console", (m) => m.type() === "error" && !m.text().includes("404") && errors.push(m.text()));
   await page.goto("/");
   await expect(page.getByAltText(/brilliant-cut diamond/i)).toBeVisible();
+  await skipWithoutWebGL(page);
   await expect(page.locator("[data-live]")).toHaveAttribute("data-live", "true", { timeout: 20_000 });
   expect(errors).toEqual([]);
 });

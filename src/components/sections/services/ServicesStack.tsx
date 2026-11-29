@@ -15,6 +15,9 @@ const CARD = [
   "!shadow-[0_0_0_1px_rgb(201_160_78/0.22),0_-18px_50px_-24px_rgb(0_0_0/0.8),0_30px_60px_-30px_rgb(0_0_0/0.7)]",
 ].join(" ");
 
+/** The first card's photo is the biggest thing on screen at load (phone band or desktop half), so it loads straight away. */
+const firstLoad = (i: number) => (i === 0 ? ({ loading: "eager", fetchPriority: "high" } as const) : {});
+
 /**
  * The seven services as cards that stack on top of each other while you scroll (React Bits ScrollStack,
  * driven by the page scroll so Lenis keeps doing the smoothing).
@@ -39,7 +42,7 @@ export function ServicesStack({ services }: { services: Service[] }) {
           <article id={s.slug} aria-labelledby={`${s.slug}-title`} className="grid h-full scroll-mt-32 md:grid-cols-[1.15fr_1fr]">
             {/* phones: a slim photo band on top of the card */}
             <div className="relative h-28 md:hidden">
-              <Image src={s.image.src} alt="" fill sizes="100vw" className="object-cover" />
+              <Image src={s.image.src} alt="" fill sizes="100vw" className="object-cover" {...firstLoad(i)} />
               <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(0deg,#16110d_0%,transparent_70%)]" />
             </div>
             <div className="flex flex-col p-6 pt-2 sm:p-8 md:pt-8 lg:p-12">
@@ -70,7 +73,7 @@ export function ServicesStack({ services }: { services: Service[] }) {
               </div>
             </div>
             <div className="relative hidden md:block">
-              <Image src={s.image.src} alt={s.image.alt} fill sizes="(min-width: 1280px) 520px, 42vw" className="object-cover" />
+              <Image src={s.image.src} alt={s.image.alt} fill sizes="(min-width: 1280px) 520px, 42vw" className="object-cover" {...firstLoad(i)} />
               <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#16110d_0%,transparent_35%)]" />
             </div>
           </article>

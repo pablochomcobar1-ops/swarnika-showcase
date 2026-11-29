@@ -13,7 +13,8 @@ export function ProductCard({ item, priority = false }: { item: CatalogueItem; p
             src={item.image.src}
             alt={item.image.alt}
             fill
-            priority={priority}
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
             sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 48vw"
             className="object-cover transition-transform duration-[1200ms] ease-[var(--ease-silk)] group-hover:scale-105"
           />

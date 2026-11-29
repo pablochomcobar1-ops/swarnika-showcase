@@ -208,6 +208,11 @@ export function BookingForm({ pieceSlug, interest }: { pieceSlug?: string; inter
                 mode="single"
                 className="swk-cal"
                 weekStartsOn={1}
+                // spoken name starts with the visible number ("30 November…"), so voice control "click 30" works
+                labels={{
+                  labelDayButton: (d, m) =>
+                    `${d.getDate()} ${d.toLocaleDateString("en-IN", { month: "long", year: "numeric" })}, ${d.toLocaleDateString("en-IN", { weekday: "long" })}${m.today ? ", today" : ""}${m.selected ? ", selected" : ""}${m.disabled ? ", closed" : ""}`,
+                }}
                 startMonth={fromYMD(today)}
                 endMonth={fromYMD(addDays(today, BOOKING_WINDOW_DAYS))}
                 disabled={(d) => availableSlots(toYMD(d), now).length === 0}

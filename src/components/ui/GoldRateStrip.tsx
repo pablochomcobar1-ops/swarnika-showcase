@@ -17,7 +17,8 @@ export function GoldRateStrip({ className = "" }: { className?: string }) {
         className,
       ].join(" ")}
     >
-      <div className="container-site flex items-center gap-6 overflow-x-auto py-4 whitespace-nowrap [scrollbar-width:none] md:gap-12">
+      {/* scrolls sideways on phones, so it can take keyboard focus (arrow keys scroll it) */}
+      <div tabIndex={0} className="container-site flex items-center gap-6 overflow-x-auto py-4 whitespace-nowrap [scrollbar-width:none] md:gap-12">
         <span className="flex items-center gap-2 text-brand">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-brand shadow-[0_0_10px_var(--color-brand)]" />
           Today&apos;s gold rate
