@@ -6,6 +6,16 @@ import { Button } from "@/components/ui/Button";
 import type { Service } from "@/lib/schema";
 
 /**
+ * Card look for the vendored ScrollStack. `!` (important) so it always wins over the library's own CSS,
+ * whatever order the stylesheets load in.
+ */
+const CARD = [
+  "!h-auto !min-h-[25rem] md:!h-[27rem] !p-0 overflow-hidden",
+  "!rounded-card !bg-[#16110d] !text-foreground",
+  "!shadow-[0_0_0_1px_rgb(201_160_78/0.22),0_-18px_50px_-24px_rgb(0_0_0/0.8),0_30px_60px_-30px_rgb(0_0_0/0.7)]",
+].join(" ");
+
+/**
  * The seven services as cards that stack on top of each other while you scroll (React Bits ScrollStack,
  * driven by the page scroll so Lenis keeps doing the smoothing).
  */
@@ -13,7 +23,7 @@ export function ServicesStack({ services }: { services: Service[] }) {
   const total = String(services.length).padStart(2, "0");
   return (
     <ScrollStack
-      className="svc-stack"
+      className="svc-stack [&_.scroll-stack\_\_inner]:!px-0"
       useWindowScroll
       smoothScroll={false}
       stackPosition="16%"
@@ -25,7 +35,7 @@ export function ServicesStack({ services }: { services: Service[] }) {
       holdDistance={160}
     >
       {services.map((s, i) => (
-        <ScrollStackItem key={s.slug}>
+        <ScrollStackItem key={s.slug} itemClassName={CARD}>
           <article id={s.slug} aria-labelledby={`${s.slug}-title`} className="grid h-full scroll-mt-32 md:grid-cols-[1.15fr_1fr]">
             {/* phones: a slim photo band on top of the card */}
             <div className="relative h-28 md:hidden">
