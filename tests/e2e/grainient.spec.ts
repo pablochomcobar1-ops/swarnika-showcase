@@ -31,3 +31,28 @@ test.describe("reduced motion", () => {
     await expect(page.locator("canvas[data-ready]")).toHaveAttribute("data-ready", "true");
   });
 });
+
+test("background smoke keeps moving while scrolling far down the page", async ({ browser }, info) => {
+  const page = await browser.newPage({ ...info.project.use, storageState: { cookies: [], origins: [{ origin: "http://localhost:3000", localStorage: [{ name: "swarnika-intro-seen", value: "1" }] }] } });
+  await page.addInitScript(() => {
+    const draw = WebGLRenderingContext.prototype.drawArrays;
+    (window as unknown as { __draws: number }).__draws = 0;
+    WebGLRenderingContext.prototype.drawArrays = function (...a: Parameters<typeof draw>) {
+      (window as unknown as { __draws: number }).__draws++;
+      return draw.apply(this, a);
+    };
+  });
+  await page.goto("/services");
+  let y = 2000;
+  await page.evaluate((v) => window.scrollTo(0, v), y);
+  await page.waitForTimeout(300);
+  const before = await page.evaluate(() => (window as unknown as { __draws: number }).__draws);
+  for (let i = 0; i < 30; i++) {
+    y += 15;
+    await page.evaluate((v) => window.scrollTo(0, v), y);
+    await page.waitForTimeout(50);
+  }
+  const after = await page.evaluate(() => (window as unknown as { __draws: number }).__draws);
+  expect(after - before).toBeGreaterThan(10); // ~1.5 s of scrolling: 20-30 fps would be 30-45 frames; paused would be 0
+  await page.close();
+});

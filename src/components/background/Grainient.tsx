@@ -7,13 +7,15 @@ import { paramsForScroll } from "./grainient-params";
 import { isScrolling } from "@/components/motion/scroll-activity";
 
 const FPS = 30;
+const SCROLL_FPS_PHONE = 20;
 const RES_SCALE = 0.5; // a soft gradient looks identical at half resolution, at a quarter of the GPU cost
+const RES_SCALE_PHONE = 0.3; // phones: the smoke is soft enough that a third of the pixels looks the same
 
 /**
  * Fixed, full-page animated background (Kohl & Sindoor Grainient).
  * - Poster image underneath: shown instantly, and kept if WebGL is missing or the context is lost.
  * - Reduced motion: one still frame, no animation.
- * - Pauses while the tab is hidden; capped at 30 fps and DPR 1.5.
+ * - Always drifting (pauses only while the tab is hidden); capped at 30 fps and DPR 1.5, 20 fps on phones mid-scroll.
  */
 export function Grainient() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -55,8 +57,9 @@ export function Grainient() {
     const u = (n: string) => gl.getUniformLocation(prog, n);
     const uRes = u("uRes"), uTime = u("uTime"), uSindoor = u("uSindoor"), uGold = u("uGold"), uFlow = u("uFlow");
 
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * RES_SCALE;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * (coarse ? RES_SCALE_PHONE : RES_SCALE);
       canvas.width = Math.max(1, Math.round(window.innerWidth * dpr));
       canvas.height = Math.max(1, Math.round(window.innerHeight * dpr));
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -81,9 +84,9 @@ export function Grainient() {
     let raf = 0, last = 0;
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
-      if (now - last < 1000 / FPS) return;
-      // past the hero the blend is finished, so the slow drift can pause while the page scrolls
-      if (isScrolling() && window.scrollY > window.innerHeight) return;
+      // the smoke never stops; on phones it eases to 20 fps while a scroll is in progress so scrolling stays smooth
+      const fps = coarse && isScrolling() ? SCROLL_FPS_PHONE : FPS;
+      if (now - last < 1000 / fps) return;
       last = now;
       draw(now);
     };
