@@ -5,7 +5,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Catalogue, CatalogueView } from "@/components/product/Catalogue";
 import type { CatalogueItem } from "@/components/product/types";
 import { site } from "@/content/site.config";
-import { priceBreakdown } from "@/lib/pricing";
+import { toCatalogueItem } from "@/lib/catalogue";
 
 export const metadata: Metadata = {
   title: "Collections · Bridal gold & diamond jewellery",
@@ -15,17 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function ProductsPage() {
-  const items: CatalogueItem[] = site.products.map((p) => ({
-    slug: p.slug,
-    name: p.name,
-    collection: p.collection,
-    category: p.category,
-    metal: p.metal,
-    occasions: p.occasions,
-    image: p.images[0],
-    total: priceBreakdown(p, site.rates).total,
-    labGrownTotal: p.stone?.labGrownPriceInr ? priceBreakdown(p, site.rates, { labGrown: true }).total : undefined,
-  }));
+  const items: CatalogueItem[] = site.products.map((p) => toCatalogueItem(p, site.rates));
   const kanak = items.filter((i) => i.collection === "kanak").length;
 
   return (

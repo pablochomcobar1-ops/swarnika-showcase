@@ -198,3 +198,18 @@ html[data-intro] :is(.cursor-dot, .cursor-ring) { opacity: 0; }
   background-repeat: no-repeat; background-position: right 0.85rem center;
 }
 .select-gold:hover { border-color: var(--color-brand); }
+
+/* piece photo morphs from its catalogue card into the piece page (and back) */
+::view-transition-group(.morph) {
+  animation-duration: 700ms;
+  animation-timing-function: var(--ease-weight);
+  z-index: 2;
+}
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.morph) { animation-duration: 0s; }
+}
