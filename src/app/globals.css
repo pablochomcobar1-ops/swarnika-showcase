@@ -214,3 +214,28 @@ html[data-intro] :is(.cursor-dot, .cursor-ring) { opacity: 0; }
   ::view-transition-group(.morph) { animation-duration: 0s; }
 }
 
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(14px); } }
+
+/* DayPicker (booking calendar) in Swarnika colours */
+.rdp-root.swk-cal {
+  --rdp-accent-color: var(--color-brand);
+  --rdp-accent-background-color: rgb(201 160 78 / 0.14);
+  --rdp-today-color: var(--color-brand-accent);
+  --rdp-day-height: 2.75rem;
+  --rdp-day-width: 2.75rem;
+  --rdp-day_button-height: 2.6rem;
+  --rdp-day_button-width: 2.6rem;
+  --rdp-selected-border: 1px solid var(--color-brand);
+  --rdp-disabled-opacity: 0.28;
+  --rdp-weekday-opacity: 0.6;
+  font-size: var(--text-body02);
+}
+.swk-cal .rdp-month_caption { font-family: var(--font-display); font-size: 1.375rem; }
+.swk-cal .rdp-weekday { font-size: var(--text-caption02); text-transform: uppercase; letter-spacing: 0.12em; }
+.swk-cal .rdp-selected .rdp-day_button { background: linear-gradient(180deg, #E3C27A, #B8893E); color: var(--color-background); border-color: transparent; font-weight: 600; }
+.swk-cal .rdp-day_button:hover:not([disabled]) { background: rgb(201 160 78 / 0.12); }
+.swk-cal .rdp-chevron { fill: var(--color-brand); }
+@media (max-width: 380px) {
+  .rdp-root.swk-cal { --rdp-day-height: 2.4rem; --rdp-day-width: 2.4rem; --rdp-day_button-height: 2.25rem; --rdp-day_button-width: 2.25rem; }
+}
